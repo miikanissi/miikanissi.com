@@ -31,6 +31,8 @@
 }
 
 :root {
+  color-scheme: light dark;
+
   /* Brand */
   --maroon: #721042; /* primary: logo, buttons, headings accents */
   --maroon-deep: #4a0a2a; /* hover/pressed, pattern on maroon */
@@ -77,9 +79,16 @@
   --on-brand: var(--white);
   --link: var(--maroon);
   --link-hover: var(--maroon-deep);
+  --brand-hover: var(--maroon-deep);
+  --focus-ring: var(--amber);
+  /* Amber alone is 2:1 on white; the maroon halo carries the 3:1 there. */
+  --focus-halo: var(--maroon);
+  --selection: var(--maroon-tint);
 
   /* Layout */
   --width-grid: 1080px;
+  /* Readable line: ~75 characters of Ubuntu at 17px. */
+  --measure: 60ch;
   --gutter: 16px;
   --motion: 150ms ease;
 }
@@ -99,6 +108,9 @@
     --heading: #f5eff2;
     --accent-text: var(--amber);
     --brand: #9b2a62;
+    --brand-hover: #b03a75;
+    /* The dark tint is too close to the page to show a selection. */
+    --selection: #5c2140;
     --link: #e889b3;
     /* brand.css's own dark hover (--maroon-deep) is unreadable here. */
     --link-hover: #f2b3d2;
@@ -120,6 +132,11 @@ body {
   background: var(--bg);
   color: var(--text);
   font: 400 17px/1.65 var(--font-body);
+  accent-color: var(--brand);
+}
+::selection {
+  background: var(--selection);
+  color: var(--text);
 }
 h1,
 h2,
@@ -129,6 +146,7 @@ h3 {
   line-height: 1.1;
   letter-spacing: -0.01em;
   margin: 0 0 var(--space-3);
+  text-wrap: balance;
 }
 h1 {
   font-size: clamp(40px, 6vw, 64px);
@@ -143,6 +161,10 @@ h3 {
 }
 p {
   margin: 0 0 var(--space-3);
+}
+p,
+li {
+  text-wrap: pretty;
 }
 code,
 pre,
@@ -170,8 +192,9 @@ a:hover {
   color: var(--link-hover);
 }
 :focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--focus-halo);
 }
 
 /* The signature: an amber full stop after a heading. Once per page. */
@@ -215,7 +238,7 @@ a:hover {
   color: var(--on-brand);
 }
 .btn-primary:hover {
-  background: var(--maroon-deep);
+  background: var(--brand-hover);
   color: var(--on-brand);
 }
 .btn-secondary {
@@ -298,7 +321,7 @@ a:hover {
   color: var(--white);
 }
 .measure {
-  max-width: 72ch;
+  max-width: var(--measure);
 }
 
 /* Two columns: text and a picture. */
@@ -681,7 +704,7 @@ a:hover {
   margin: 0;
 }
 .faq > * {
-  max-width: 820px;
+  max-width: var(--measure);
 }
 .faq h3 {
   font-size: 20px;
@@ -777,6 +800,13 @@ article.prose h3 {
 }
 article.prose :is(p, li) {
   overflow-wrap: anywhere;
+}
+/* Text at a readable measure; images, tables and code keep the full width. */
+article.prose
+  > :is(p, ul, ol, dl, blockquote, h2, h3, h4, #toc, .post-meta):not(
+    :has(img)
+  ) {
+  max-width: var(--measure);
 }
 article.prose img {
   border-radius: var(--radius-md);

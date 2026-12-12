@@ -7,7 +7,7 @@
         </div>
         <div class="grid">
             {{- range .Pages }}
-            {{ partial "app-card.html" . }}
+            {{ partial "app-card.html" (dict "page" . "h" "h2") }}
             {{- end }}
         </div>
     </div>

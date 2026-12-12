@@ -66,7 +66,7 @@
         <h2 class="section-head">Apps</h2>
         <div class="grid">
             {{- range .Pages }}
-            {{ partial "app-card.html" . }}
+            {{ partial "app-card.html" (dict "page" . "h" "h3") }}
             {{- end }}
         </div>
     </div>

@@ -1,9 +1,11 @@
+{{- $h := .h | default "h3" }}
+{{- with .page }}
 {{- $icon := .Resources.GetMatch "icon*" }}
 <div class="card app-card">
     {{- with $icon }}
     <img class="app-icon" src="{{ .RelPermalink }}" alt="" width="64" height="64">
     {{- end }}
-    <h3><a class="card-link" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ printf "<%s>" $h | safeHTML }}<a class="card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ printf "</%s>" $h | safeHTML }}
     <p>{{ .Params.summary }}</p>
     <div class="tags">
         {{- range .Params.odoo_versions }}
@@ -16,3 +18,4 @@
         <a class="btn btn-secondary" href="{{ .Params.store_url }}" target="_blank" rel="noopener">Buy on Odoo Apps</a>
     </div>
 </div>
+{{- end }}
